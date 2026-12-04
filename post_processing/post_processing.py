@@ -222,7 +222,7 @@ def get_test_set(dynamics, device='cuda', input_range=(0, 1), t_span = (0, 1), *
         nx.erdos_renyi_graph(100, 0.05, seed=seeds[2])
     ]
     
-    save_dir = "./data_test_set"
+    save_dir = "./data/data_test_set"
     os.makedirs(save_dir, exist_ok=True)
     fpath = os.path.join(save_dir, f"{dynamics}.pkl")
 

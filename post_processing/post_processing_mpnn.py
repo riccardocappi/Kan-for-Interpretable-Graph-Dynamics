@@ -43,7 +43,7 @@ from experiments.experiments_mpnn import activations
 from sympy import latex
 
 from sympy import latex
-from post_processing import get_symb_test_error, get_test_set, integrate_test_set, get_list_test_errors, get_test_pred
+from post_processing.post_processing import get_symb_test_error, get_test_set, integrate_test_set, get_list_test_errors, get_test_pred
 from sklearn.metrics import mean_absolute_error, mean_squared_error, root_mean_squared_error
 
 

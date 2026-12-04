@@ -21,7 +21,7 @@ from tsl.data.preprocessing.scalers import MinMaxScaler
 import sympytorch
 import sympy as sp
 import copy
-from post_processing import get_model
+from post_processing.post_processing import get_model
 from torch.optim import LBFGS
 from utils.utils import save_logs
 
@@ -272,7 +272,7 @@ def fit_param_per_country_gd(
     lr_grid = [1e-2, 1e-3]
     epochs_grid = [50, 100]
     os.makedirs(model_path, exist_ok=True)
-    logs_file = f"{model_path}/logs_fine_tuning_{data.root}.txt"
+    logs_file = f"{model_path}/logs_fine_tuning_{os.path.basename(os.path.normpath(data.root))}.txt"
 
     for country_name, node in countries_dict.items():
         print(f"\nProcessing country {country_name}")

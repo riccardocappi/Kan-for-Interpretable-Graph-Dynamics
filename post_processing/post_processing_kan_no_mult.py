@@ -2,7 +2,7 @@ import os
 os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
 
 
-from post_processing import get_test_set, post_process_gkan, get_symb_test_error
+from post_processing.post_processing import get_test_set, post_process_gkan, get_symb_test_error
 from utils.utils import load_config
 import torch
 import numpy as np

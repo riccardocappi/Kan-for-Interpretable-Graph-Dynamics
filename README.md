@@ -19,6 +19,7 @@ note={}
 - [Installation](#installation)
 - [Project structure](#project-structure)
 - [Running experiments](#running-experiments)
+- [Post-processing](#post-processing)
 - [Config specification](#config-specification)
 - [Results](#results)
 
@@ -69,7 +70,18 @@ pip install -r requirements.txt
 │   └── data_utils.py              # Library of governing-equation/dynamics functions
 ├── utils/                     # General utilities (config loading, curve fitting, ...)
 ├── train_and_eval.py           # Training loop, evaluation and early stopping logic
-├── post_processing*.py         # Post-processing scripts (symbolic regression, metrics, plots)
+├── data/                      # All datasets
+│   ├── RealEpidemics/             # Raw real-world epidemic data (infections, flights, populations)
+│   ├── data_ic1_deriv/            # Generated synthetic datasets (clean, noisy, denoised)
+│   ├── data_real_epid_*/          # Processed real-world epidemic datasets
+│   └── data_test_set/             # Cached synthetic test sets
+├── post_processing/           # Post-processing scripts (symbolic regression, metrics, plots)
+│   ├── post_processing.py         # GKAN-ODE post-processing and shared helpers
+│   ├── post_processing_mpnn.py    # MPNN-ODE / LLC post-processing
+│   ├── post_processing_kan_*.py   # Ablations of the GKAN-ODE post-processing
+│   ├── fine_tuning_coefficients.py  # Fine-tuning of the symbolic coefficients on real epidemic data
+│   └── post_processing_real_epid.ipynb
+├── inferred_coeffs/           # Coefficients inferred on real epidemic data
 ```
 
 ## Running experiments
@@ -153,6 +165,16 @@ saved_models_optuna/
     └── study_name/
         └── process_id/
             └── optuna_logs/
+```
+
+## Post-processing
+
+The post-processing scripts live in the `post_processing` package. Run them as modules from the repository root, so that relative paths (`./configs`, `./data`, `./saved_models_optuna`, ...) resolve correctly:
+
+```bash
+python -m post_processing.post_processing
+python -m post_processing.post_processing_mpnn
+python -m post_processing.fine_tuning_coefficients --scale --root=./data/data_real_epid_covid_int --infection_data=./data/RealEpidemics/infected_numbers_covid.csv --inf_threshold=500 --device=cuda:0 --save_file=inferred_coeffs_covid_ts.csv --model_type=GKAN
 ```
 
 ## Config specification
